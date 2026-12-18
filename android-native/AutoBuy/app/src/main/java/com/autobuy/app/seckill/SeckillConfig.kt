@@ -21,7 +21,7 @@ data class SeckillConfig(
 enum class Stage(val label: String, val tip: String) {
     IDLE("空闲", "填好抢购时间后点「开始抢购」"),
     PREPARE("准备", "校准网络时间，等待进入抢购窗口"),
-    NAVIGATE("就位", "自动打开购物车、选中目标商品、进入结算页"),
+    NAVIGATE("就位", "打开购物车、校验已勾选商品、进入确认订单页（开售前仅就位，不会提前提交）"),
     REFRESH("刷新", "用「号码保护」开关刷新订单状态"),
     SUBMIT("提交", "到点自动点击「提交订单 / 立即支付」"),
     VERIFY("核对", "核对订单是否提交成功"),

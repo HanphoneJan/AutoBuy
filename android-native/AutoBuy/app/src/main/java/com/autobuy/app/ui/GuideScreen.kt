@@ -68,7 +68,7 @@ fun GuideScreen(onGoSeckill: () -> Unit) {
                 StepRow(
                     index = 2,
                     title = "在淘宝/京东里登录并把商品加进购物车",
-                    desc = "加购后确认它处于勾选状态（京东/淘宝默认勾选）。购物车只留要抢的商品：其他已勾选的商品会一起结算；预约/预售商品请在开售后自己勾上"
+                    desc = "加购后确认它处于勾选状态（京东/淘宝默认勾选）。购物车只留要抢的商品：其他已勾选的商品会一起结算；预约/预售商品开售前无法勾选，请在开售后手动勾上"
                 )
                 RowDivider()
                 StepRow(
@@ -95,7 +95,7 @@ fun GuideScreen(onGoSeckill: () -> Unit) {
                         .padding(16.dp),
                     verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
-                    AutoItem("到点前确认购物车里已经勾选商品，再点「结算 / 去结算」进入确认页")
+                    AutoItem("到点前确认购物车里已经勾选商品，再点「结算 / 去结算」进入确认页（提前就位，不会提前提交）")
                     AutoItem("开卖前 5 秒起用「号码保护」开关刷新开卖状态")
                     AutoItem("到点自动点击「提交订单 / 立即支付」，未开售则留在结算页继续刷新")
                     AutoItem("提交后请尽快回到 App 完成付款")

@@ -166,6 +166,8 @@ class SeckillEngine(private val context: Context) {
         LogBus.setStage(Stage.NAVIGATE)
         if (!navigateToConfirm(a11y, pkg, settleText, settleColor)) {
             LogBus.add("暂未就位（购物车可能还没勾选商品），到点会重试")
+        } else if (now() < config.targetTimeMs) {
+            LogBus.add("已提前进入确认订单页（仅就位）：目标时间前不会点击「提交订单/立即支付」，到点才开始提交")
         }
 
         LogBus.setStage(Stage.REFRESH)
@@ -462,7 +464,7 @@ class SeckillEngine(private val context: Context) {
     private fun warnNoSelectionOnce() {
         if (noSelectionLogged) return
         noSelectionLogged = true
-        LogBus.add("购物车里还没有勾选商品：请切到购物车勾选要抢的商品（京东加购默认已勾选），本轮先不结算")
+        LogBus.add("购物车里还没有勾选商品：请切到购物车勾选要抢的商品（预约/预售商品开售前无法勾选，开售后请手动勾上）；程序会继续重试，勾上后自动结算")
     }
 
     /** 结算按钮：先试文字（京东），再用颜色（淘宝 Weex）。 */
